@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Para Pri</title>
-<meta name="claude:search" content="Carta de amor interactiva para una novia llamada Pri. Un sobre con corazón se abre, aparece una carta con corazones flotando, ramos de rosas rosadas que aparecen y se mecen. Al final hay un lugar para la foto de su perro. Parecida a una tarjeta romántica animada.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
@@ -50,22 +49,16 @@ main.show{visibility:visible}
 .paper.first{transform-origin:50% 0;transform:perspective(1400px) rotateX(-88deg);transition:transform 1.4s cubic-bezier(.2,.8,.2,1),opacity .7s}
 main.show .paper.first{transform:none;opacity:1}
 .paper.first{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.roots{position:absolute;left:-73px;top:-33px;overflow:visible;z-index:-1;pointer-events:none}
-.roots path{fill:none;stroke:var(--rose);stroke-linecap:round;opacity:.75;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);transition:stroke-dashoffset .7s ease-in}
-.grow .roots path{stroke-dashoffset:0;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.7,.2,1) var(--d)}
-.roots .tip{fill:var(--deep);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:opacity .3s,transform .3s}
-.grow .roots .tip{opacity:1;transform:scale(1);transition:opacity .3s calc(var(--d) + 1.5s),transform .5s cubic-bezier(.3,1.8,.5,1) calc(var(--d) + 1.5s)}
 .paper h2{font-size:clamp(40px,10vw,58px);margin:0 0 6px;color:var(--deep)}
 .days{color:var(--soft);margin:0 0 22px;font-weight:500}
 .paper p{font-size:19px;line-height:1.75;margin:0 0 16px;max-width:60ch}
 .sign{font-size:34px;color:var(--deep);margin-top:24px !important}
 .line{opacity:0;transform:translateY(14px);transition:all .8s}
 .line.in{opacity:1;transform:none}
-.mid-roses{display:flex;justify-content:center;align-items:flex-end;margin:-10px 0 36px}
-.garden{display:flex;justify-content:center;align-items:flex-end;margin:10px 0 40px}
+.garden{display:flex;justify-content:center;align-items:flex-end;margin:10px 0 40px;min-height:140px}
 .bq{width:min(200px,31vw);margin:0 -6px;transform-origin:50% 100%;transform:scale(0);transition:transform 1.3s cubic-bezier(.3,1.5,.5,1)}
 .bq.mid{width:min(240px,38vw);position:relative;z-index:1}
-.garden.in .bq,.mid-roses.in .bq{transform:scale(1)}
+.garden.in .bq{transform:scale(1)}
 .bq svg{display:block;width:100%;height:auto;transform-origin:50% 95%;animation:sway 4.5s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(2.5deg)}}
 .dog{text-align:center}
@@ -73,7 +66,6 @@ main.show .paper.first{transform:none;opacity:1}
 .polaroid{display:inline-block;background:#fff;padding:14px 14px 40px;border-radius:6px;box-shadow:0 14px 36px rgba(0,0,0,.25);transform:rotate(-3deg);transition:transform .5s;color:#5b2340}
 .polaroid:hover{transform:rotate(2deg) scale(1.04)}
 .polaroid .ph{width:min(240px,64vw);aspect-ratio:1;background:repeating-linear-gradient(45deg,#ffe3ee,#ffe3ee 12px,#ffd0e1 12px,#ffd0e1 24px);display:flex;align-items:center;justify-content:center;font-size:60px;overflow:hidden}
-.polaroid img{width:100%;height:100%;object-fit:cover}
 .polaroid figcaption{margin-top:14px;font-size:26px}
 .songs-box h3{font-size:clamp(38px,9vw,52px);margin:0 0 18px;color:var(--deep);text-align:center}
 .songs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -94,7 +86,13 @@ main.show~.big{display:block}
 
 <section id="intro">
   <h1 class="script">Para Pri</h1>
-  <button class="env" id="env" aria-label="Abrir la carta"><div class="back"></div><div class="sheet"></div><div class="pocket"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,54 100,0" fill="none" stroke="#111" stroke-width="6" vector-effect="non-scaling-stroke"/></svg></div><div class="flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,100 100,0" fill="none" stroke="#111" stroke-width="6" vector-effect="non-scaling-stroke"/></svg></div><div class="seal">💗</div></button>
+  <button class="env" id="env" aria-label="Abrir la carta">
+    <div class="back"></div>
+    <div class="sheet"></div>
+    <div class="pocket"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,54 100,0" fill="none" stroke="#111" stroke-width="6" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="flap"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="0,0 50,100 100,0" fill="none" stroke="#111" stroke-width="6" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="seal">💗</div>
+  </button>
   <div class="hint">Tocá el sobre para abrirlo</div>
 </section>
 
@@ -110,9 +108,121 @@ main.show~.big{display:block}
     <p class="line script sign">Con todo mi amor 💕</p>
   </article>
 
-  <div class="mid-roses" id="midRoses" aria-hidden="true"></div>
+  <div class="garden" id="garden" aria-hidden="true"></div>
 
   <article class="paper dog line" id="dog">
     <h3 class="script">Y la más importante de la familia 🐾</h3>
     <figure class="polaroid" style="margin:0">
-      <div class="ph" id="ph"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAKAAoADASIAAhEBAxEB/8QAHAAAAgMBAQEBAAAAAAAAAAAAAwQBAgUGAAcI/8QAOBAAAQQBAwMDAwMDAwMFAQEAAQACAxEhBBIxBUFREyJhBnGBMpGhFCNCUrHBYtHxFSQzcuFD8P/EABkBAAMBAQEAAAAAAAAAAAAAAAABAgMEBf/EAB8RAQEBAQADAQEBAQEAAAAAAAABEQIDEiExQVEEE//aAAwDAQACEQMRAD8A+WmPa6vnlFjAa0FDDX0FcYf7ivHr04OBuF3lS2Os2D2pSDHW68oL9VGx5AG4pSU9eeKfW3BQnOIJIOFSXU7hdUlHzWTRwqnJG9+e1Ij3tINUXfCyzqADnuitnZjKr1LWnDKGuPlW/qQ5wAH3WeZWgeFUTgjGCE/Ua0YpsuDm2FR0DXi2hLwkkJuAkA7shVPg/ScumeLqx3VIHSNcQ6yAVq0C0GseFI0u68DjhF6GIheH1jK0NLZG0iq7pFsL2kemMDutHSNIy7H3UXqKkpgGnC1oQEOG00lY4Q9ovF8o0LHMeTyOOFy9t+TTYi2izJT0I3NooOmO5tEJtgDQKC5+q2kD9IsIc0YWtp3/ANsJJmG9jlFjeGEZ5WHc1UPB2825U1kdg+EL1BtvAXpZgWUTn7rG8qITRuY68EIb4y6M4KdcA8WAg5uiFUGEP6YEkHKY02maKsUmBECcK7e4xaoks04BsUn42N2+Cl2ChSM1+21FlNfaByvNLQbP5CH6oPBQp3+wnwiQG/UDeCitmwNtrJbKSBmkRshc6rsBP0Jswaj3fC0otRbL/hc/
+      <div class="ph" id="ph">🐶</div>
+      <figcaption class="script">El que muerde piernas</figcaption>
+    </figure>
+  </article>
+
+  <article class="paper line songs-box">
+    <h3 class="script">Te dedico</h3>
+    <ul class="songs">
+      <li><b>Morocha</b> <span class="by">Milo J</span><br><time>♪ 00:35 – 01:15</time><p>Admirarte por dentro y por fuera</p></li>
+      <li><b>Ferxxo 100</b> <span class="by">Feid</span><br><time>♪ 01:05 – 01:50</time><p>Voy en serio, me quedo</p></li>
+      <li><b>Memorias</b> <span class="by">Mora ft. Jhayco</span><br><time>♪ 01:15 – 02:05</time><p>Quiero crear recuerdos para siempre</p></li>
+      <li><b>Todo de Ti (o Algo Mágico)</b> <span class="by">Rauw Alejandro</span><br><time>♪ 00:55 – 01:40</time><p>Llegaste y fuiste mi prioridad</p></li>
+      <li><b>Mi Corazón</b> <span class="by">Tiago PZK</span><br><time>♪ 01:10 – 01:55</time><p>Te entrego todo lo que soy</p></li>
+    </ul>
+  </article>
+
+  <p class="script line" style="text-align:center;font-size:40px;color:var(--deep)">Te amo, Pri 💗</p>
+</main>
+<button class="big" id="burst">Más corazones 💖</button>
+
+<script>
+(function(){
+var pinks=['#ff7aa5','#ff4f8b','#f9a8c9','#e8537f','#ffb3d0','#d63384'];
+var main=document.getElementById('main'),env=document.getElementById('env'),intro=document.getElementById('intro');
+
+var start=new Date(2026,11,12),d=Math.max(1,Math.floor((Date.now()-start)/864e5)+1);
+document.getElementById('days').textContent='Desde el 12 de diciembre de 2026 · día '+d+' de muchos';
+
+function bouquet(mid){
+  return '<div class="bq'+(mid?' mid':'')+'"><svg viewBox="0 0 120 130"><path d="M60 122 C58 92 42 74 28 52 M60 122 C60 88 60 66 60 38 M60 122 C62 92 78 74 92 52" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="28" cy="48" r="14" fill="#ff7aa5" stroke="#111" stroke-width="2.5"/><circle cx="60" cy="34" r="16" fill="#e8537f" stroke="#111" stroke-width="2.5"/><circle cx="92" cy="48" r="14" fill="#ffb3d0" stroke="#111" stroke-width="2.5"/><polygon points="36,96 84,96 60,128" fill="#f48fb1" stroke="#111" stroke-width="2.5"/></svg></div>';
+}
+var garden=document.getElementById('garden');
+if(garden){
+  garden.innerHTML=bouquet(false)+bouquet(true)+bouquet(false);
+}
+
+var fx=document.getElementById('fx');
+for(var i=0;i<18;i++){
+  var fp=document.createElement('div');
+  fp.className='fp'+(i%2?' down':'');
+  fp.style.left=(Math.random()*100)+'%';
+  fp.style.setProperty('--dur',(7+Math.random()*6)+'s');
+  fp.style.setProperty('--sway',(14+Math.random()*18)+'px');
+  fp.style.animationDelay=(-Math.random()*8)+'s';
+  var inner=document.createElement('i');
+  if(i%3===0){
+    inner.className='dot';
+    var sz=(10+Math.random()*12)+'px';
+    inner.style.width=sz;inner.style.height=sz;
+    inner.style.color=pinks[i%pinks.length];
+  }else{
+    inner.textContent=i%2?'💗':'🌸';
+    inner.style.fontSize=(16+Math.random()*12)+'px';
+  }
+  fp.appendChild(inner);
+  fx.appendChild(fp);
+}
+
+function spawnHeart(x,y){
+  var h=document.createElement('div');
+  h.className='heart';
+  h.textContent=pinks[Math.floor(Math.random()*pinks.length)]==='#d63384'?'💖':'💗';
+  h.style.left=x+'px';
+  h.style.top=y+'px';
+  h.style.setProperty('--x',((Math.random()-.5)*140)+'px');
+  h.style.setProperty('--y',(-60-Math.random()*120)+'px');
+  h.style.setProperty('--r',((Math.random()-.5)*70)+'deg');
+  document.body.appendChild(h);
+  setTimeout(function(){h.remove();},1600);
+}
+
+function revealLines(){
+  var lines=document.querySelectorAll('#main .line');
+  lines.forEach(function(el,idx){
+    setTimeout(function(){el.classList.add('in');},idx*180);
+  });
+  if(garden) garden.classList.add('in');
+}
+
+env.addEventListener('click',function(e){
+  e.stopPropagation();
+  if(env.classList.contains('open')) return;
+  env.classList.add('open');
+  setTimeout(function(){env.classList.add('out');},450);
+  setTimeout(function(){intro.classList.add('leave');},1150);
+  setTimeout(function(){
+    intro.classList.add('gone');
+    main.classList.add('show');
+    revealLines();
+  },1850);
+});
+
+document.addEventListener('click',function(e){
+  if(main.classList.contains('show') && !e.target.closest('button')){
+    spawnHeart(e.clientX,e.clientY);
+  }
+});
+
+var burst=document.getElementById('burst');
+if(burst){
+  burst.addEventListener('click',function(){
+    for(var k=0;k<12;k++){
+      spawnHeart(
+        window.innerWidth*0.2+Math.random()*window.innerWidth*0.6,
+        window.innerHeight*0.4+Math.random()*window.innerHeight*0.4
+      );
+    }
+  });
+}
+})();
+</script>
+</body>
+</html>
